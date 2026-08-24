@@ -212,9 +212,15 @@ export default function WeddingInvitation() {
   const [isLowPerformanceMode, setIsLowPerformanceMode] = useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
+  // Guest Details from URL
+  const params = new URLSearchParams(window.location.search);
+  const guestPrefix = params.get('p');
+  const guestName = params.get('n');
+  const hasGuest = guestPrefix && guestName;
+
   // Form State
-  const [rsvpData, setRsvpData] = useState({ name: "", guests: "1", dietary: "" });
-  const [wishData, setWishData] = useState({ name: "", message: "" });
+  const [rsvpData, setRsvpData] = useState({ name: guestName || "", guests: "1", dietary: "" });
+  const [wishData, setWishData] = useState({ name: guestName || "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | "rsvp_success" | "wish_success" | "error">(null);
 
@@ -256,8 +262,8 @@ export default function WeddingInvitation() {
       setSubmitStatus(`${formName}_success` as any);
 
       // Reset forms
-      if (formName === "rsvp") setRsvpData({ name: "", guests: "1", dietary: "" });
-      else setWishData({ name: "", message: "" });
+      if (formName === "rsvp") setRsvpData({ name: guestName || "", guests: "1", dietary: "" });
+      else setWishData({ name: guestName || "", message: "" });
 
     } catch (error) {
       console.error("Submission error:", error);
@@ -573,6 +579,11 @@ export default function WeddingInvitation() {
                   <div className="w-[2px] h-16 md:h-24 bg-gradient-to-b from-transparent via-theme-400 to-transparent mb-8 md:mb-12 shadow-[0_0_10px_rgba(192,192,192,0.3)]" />
                   <p className="text-zinc-800 text-[10px] md:text-[14px] tracking-[0.6em] md:tracking-[0.8em] uppercase font-bold text-center leading-relaxed max-w-2xl px-4">
                     <span className="text-theme-500 block text-[8px] md:text-[10px] mb-3 md:mb-4 tracking-[0.8em]">Wedding Celebration</span>
+                    {hasGuest && (
+                      <span className="block text-2xl md:text-3xl font-playball text-theme-700 mb-6 capitalize tracking-wide drop-shadow-sm">
+                        Dear {guestPrefix} {guestName},
+                      </span>
+                    )}
                     You are cordially invited to<br className="hidden md:block" />
                     <span className="text-theme-600">celebrate the union of</span>
                   </p>
