@@ -30,7 +30,8 @@ export const WEDDING = {
  * Google Apps Script Web App URL (see Code.ts).
  * Deploy Code.ts as a Web App and paste the /exec URL here.
  */
-export const SCRIPT_URL = "";
+export const SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbx5a2t9h9VPnD8aAdyr4wBtyQAOqjS7UZIJnDkALcybquaDS3jW2fZMR8jaoi972h6C-A/exec";
 
 /* ------------------------------------------------------------------ */
 /* Guest name helpers                                                  */
