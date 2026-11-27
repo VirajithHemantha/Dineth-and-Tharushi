@@ -15,7 +15,10 @@ const backgroundMusic = "/fani_ellie-goulding-love-me-like-you-do-mp3.mp3";
 const flowerImage = "/silver_orchid.png";
 const flowerCornerImage = "/silver_orchid_corner.png";
 const flowerArchImage = "/silver_orchid_arch.png";
-const brideGroomImage = "/images/10.png";
+// Couple photos
+const couplePhotoA = "/a.jpeg"; // portrait – details section
+const couplePhotoB = "/b.jpeg"; // landscape – banner before RSVP
+const couplePhotoC = "/c.jpeg"; // portrait – closing section
 
 type InviteImageProps = React.ComponentProps<"img"> & {
   eager?: boolean;
@@ -594,10 +597,9 @@ export default function WeddingInvitation() {
                   <div className="absolute -inset-3 md:-inset-4 rounded-[2rem] bg-theme-200/35 blur-xl" />
                   <div className="relative bg-white/90 p-2.5 md:p-3 rounded-[2rem] border border-theme-200 shadow-[0_20px_50px_-20px_rgba(75,85,99,0.45)]">
                     <InviteImage
-                      src={brideGroomImage}
-                      alt="Bride and groom wedding illustration"
-                      loading="eager"
-                      className="w-[200px] h-[240px] md:w-[270px] md:h-[320px] object-cover rounded-[1.6rem] border border-theme-100"
+                      src={couplePhotoA}
+                      alt={`${WEDDING.groomName} and ${WEDDING.brideName} on the beach`}
+                      className="w-[220px] h-[330px] md:w-[300px] md:h-[450px] object-cover object-center rounded-[1.6rem] border border-theme-100"
                     />
                   </div>
                 </motion.div>
@@ -865,6 +867,35 @@ export default function WeddingInvitation() {
               </div>
             </section>
 
+            {/* Photo Banner */}
+            <section className="cv-auto relative w-full h-[55vh] md:h-[80vh] overflow-hidden bg-[#18181B]">
+              <motion.div
+                initial={{ scale: 1.08, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.6, ease: "easeOut" }}
+                className="absolute inset-0"
+              >
+                <InviteImage
+                  src={couplePhotoB}
+                  alt={`${WEDDING.groomName} and ${WEDDING.brideName} at sunset`}
+                  className="w-full h-full object-cover object-center"
+                />
+              </motion.div>
+              <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-black/10 to-[#18181B]" />
+              <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-white to-transparent" />
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, delay: 0.4 }}
+                className="absolute inset-x-0 bottom-10 md:bottom-16 flex flex-col items-center text-center px-6"
+              >
+                <p className="font-playball text-4xl md:text-6xl text-white drop-shadow-lg">Two hearts, one journey</p>
+                <div className="h-px w-24 bg-gradient-to-r from-transparent via-white/70 to-transparent mt-5" />
+              </motion.div>
+            </section>
+
             {/* RSVP Section */}
             <section className="cv-auto py-24 md:py-36 bg-[#18181B] text-white relative overflow-hidden flex flex-col items-center">
               {/* Opulent dark background */}
@@ -1022,15 +1053,22 @@ export default function WeddingInvitation() {
                       <p className="text-[9px] md:text-[11px] uppercase tracking-[0.8em] text-theme-600 font-bold relative z-10 bg-[#FFFFFF] px-6 py-2 rounded-full border border-theme-100/50 shadow-sm">With Love</p>
                       <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">{WEDDING.groomName} & {WEDDING.brideName}</h3>
 
-                      <motion.img
+                      <motion.div
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
-                        whileInView={{ opacity: 0.9, y: 0, scale: 1 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.9, ease: "easeOut" }}
-                        src={flowerImage}
-                        alt=""
-                        className="relative z-10 mt-8 w-40 h-40 md:w-56 md:h-56 object-contain drop-shadow-[0_12px_24px_rgba(75,85,99,0.2)]"
-                      />
+                        className="relative z-10 mt-10"
+                      >
+                        <div className="absolute -inset-3 rounded-t-full rounded-b-[2rem] bg-theme-200/40 blur-xl" />
+                        <div className="relative bg-white p-2.5 md:p-3 rounded-t-full rounded-b-[2rem] border border-theme-200 shadow-[0_20px_50px_-20px_rgba(30,64,175,0.35)]">
+                          <InviteImage
+                            src={couplePhotoC}
+                            alt={`${WEDDING.groomName} and ${WEDDING.brideName} dancing on the beach`}
+                            className="w-[220px] h-[330px] md:w-[300px] md:h-[450px] object-cover object-center rounded-t-full rounded-b-[1.6rem]"
+                          />
+                        </div>
+                      </motion.div>
                     </div>
                   </motion.div>
                 </div>
