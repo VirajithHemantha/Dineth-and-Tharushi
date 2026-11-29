@@ -10,7 +10,7 @@ import { WEDDING, SCRIPT_URL, readGuestFromURL } from "./wedding";
  * Accents: Blue
  */
 
-const backgroundMusic = "/fani_ellie-goulding-love-me-like-you-do-mp3.mp3";
+const backgroundMusic = encodeURI("/Edd_Sheeran_-_Perfect_(mp3.pm) (11).mp3");
 
 const flowerImage = "/silver_orchid.png";
 const flowerCornerImage = "/silver_orchid_corner.png";
